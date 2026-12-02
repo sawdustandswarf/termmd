@@ -1,0 +1,26 @@
+[package]
+name = "termmd"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+termmd-core = { path = "../core" }
+termmd-surface = { path = "../surface" }
+termmd-vulkan = { path = "../vulkan" }
+termmd-linux = { path = "../platform-linux" }
+termmd-scene = { path = "../scene" }
+termmd-forms = { path = "../forms" }
+# 3D scenes drawn in termmd itself (docs/PLAN.md 16.7): view4d's viewer, beside
+# this repository, and through it primlib (AGENTS.md). Without the `scenes`
+# feature a helper program draws them.
+view4d-viewer = { path = "../../view4d/viewer", optional = true }
+view4d-scene = { path = "../../view4d/scene", optional = true }
+
+[features]
+default = ["scenes"]
+scenes = ["dep:view4d-viewer", "dep:view4d-scene"]

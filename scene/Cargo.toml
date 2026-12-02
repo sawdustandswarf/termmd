@@ -1,0 +1,10 @@
+[package]
+name = "termmd-scene"
+description = "termmd's in-band 3D scenes: the `OSC 7701 ; 3d` requests, the scenes they build, and the replies"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,56 @@
+# termmd's own texts, in English (docs/FORMS.md "Language").
+#
+# An ID and the text shown for it. `&` marks the letter that presses a button
+# (`&&` is a plain `&`). Another language is a file of its own, `lang/de.toml`
+# and so on, beside termmd.toml; any ID it leaves out is taken from here.
+
+# Yes, No, Cancel (`kind=yesnocancel`)
+YNC_YES = "&Yes"
+YNC_NO = "&No"
+YNC_CANCEL = "&Cancel"
+
+# OK, Cancel (`kind=okcancel`)
+OKC_OK = "&OK"
+OKC_CANCEL = "&Cancel"
+
+# A message, information or an error: OK alone (`kind=message`, `info`, `error`)
+MSG_OK = "&OK"
+
+# A value asked for (`kind=get`), by its type
+GETBOOL_OK = "&OK"
+GETBOOL_CANCEL = "&Cancel"
+GETENUM_OK = "&OK"
+GETENUM_CANCEL = "&Cancel"
+GETF32_OK = "&OK"
+GETF32_CANCEL = "&Cancel"
+GETF64_OK = "&OK"
+GETF64_CANCEL = "&Cancel"
+GETSTRING_OK = "&OK"
+GETSTRING_CANCEL = "&Cancel"
+GETTEXT_OK = "&OK"
+GETTEXT_CANCEL = "&Cancel"
+
+# A form (`form ; open`, `add`, `show`)
+FORM_OK = "&OK"
+FORM_CANCEL = "&Cancel"
+
+# What's wrong with a number typed (`f32`, `f64`), under the field. {min} and
+# {max} are the bounds the program gave.
+VAL_NUMBER = "Not a number"
+VAL_RANGE = "Out of range: {min} to {max}"
+VAL_MIN = "Out of range: at least {min}"
+VAL_MAX = "Out of range: at most {max}"
+
+# A file or folder chosen (`kind=path`)
+GETPATH_OK = "&Choose"
+GETPATH_CANCEL = "&Cancel"
+PATH_THIS = "This folder"
+PATH_UP = "Up a folder"
+PATH_LOADING = "Loading…"
+PATH_EMPTY = "Nothing here"
+PATH_FILTER = "Type to filter · / opens a folder · ~ home"
+PATH_HIDDEN = "{n} hidden (starting with .): Ctrl+H shows them"
+
+# A `bool` field's two states
+BOOL_YES = "Yes"
+BOOL_NO = "No"

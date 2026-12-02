@@ -1,0 +1,62 @@
+# termmd's settings, every one at its default: a starting point for
+# ~/.config/termmd/termmd.toml. Copy only what you change; the rest keeps its
+# default. docs/CONFIG.md describes each key, which file is read and when.
+# Markdown styling is a file of its own (dist/markdown.toml); key bindings
+# are in docs/KEYS.md. (A test keeps this file equal to the defaults.)
+
+[general]
+# Files applied before this one, in order: `~/` is the home folder, and a
+# relative path starts at this file's folder. A missing one is skipped.
+import = []
+# Reload when this file (or one it imports, or markdown.toml) changes.
+live_config_reload = true
+
+[font]
+mono = "JetBrainsMono Nerd Font"  # the terminal's font (`family` is the same key)
+size = 9                          # points, 1-200
+ligatures = true                  # the font's `calt` and `liga`
+prop = ""                         # proportional font for Markdown and rich lines; empty: `mono`
+
+[window]
+padding.x = 14                    # logical pixels, 0-1000; `padding = 14` sets both
+padding.y = 14
+
+[scrolling]
+history = 10000                   # lines of scrollback, 0-1000000
+multiplier = 3                    # lines per wheel notch, 1-100
+
+[cursor]
+shape = "block"                   # block, underline or beam (`CSI 0 q` returns to it)
+blinking = false
+blink_interval = 600              # milliseconds, 50-10000
+
+[colors]
+# Over the theme's (on Omarchy, its colors.toml), each "#rrggbb":
+# foreground, background, cursor, cursor_text, selection_foreground,
+# selection_background, color0 to color15.
+
+[env]
+# Extra environment for the shell, NAME = "value": TERM = "xterm-256color".
+
+[markdown]
+image-max-size = 32               # MiB a Markdown image may be, 1-320
+image-paths = "beside"            # images "beside" the Markdown (its folder and below), or "anywhere"
+
+[editing]
+scroll-to-edit = true             # scrolling back into a file shown with `f` starts editing it
+
+[forms]
+language = ""                     # prompt boxes' texts: "de", "pt-BR"...; empty: from the locale ($LANG)
+
+[status]
+enabled = true                    # the status line under the terminal: the mode, and what it's on
+
+[scenes]
+# 3D scenes in programs' output (docs/SCENE.md).
+enabled = true
+# A helper program to draw them. Empty: $TERMMD_SCENE_HELPER if set, else
+# termmd's own scene thread (built without it: `view4d` on the PATH).
+helper = ""
+
+[keyboard]
+bindings = []                     # over the defaults: docs/KEYS.md

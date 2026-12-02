@@ -1,0 +1,10 @@
+[package]
+name = "termmd-forms"
+description = "termmd's Forms Library, the program's side: `OSC 7701 ; form` requests, and reading the answers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

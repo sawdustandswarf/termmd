@@ -1,0 +1,17 @@
+[package]
+name = "termmd-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+termmd-deflate = { path = "../deflate" }
+termmd-font = { path = "../font" }
+termmd-scene = { path = "../scene" }
+# SVG images (view2dplus, beside this repository: AGENTS.md).
+view2dplus-svg = { path = "../../view2dplus/svg" }
+view2dplus-vector = { path = "../../view2dplus/vector" }

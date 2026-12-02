@@ -1,0 +1,32 @@
+[workspace]
+resolver = "3"
+members = ["core", "deflate", "font", "forms", "scene", "surface", "vulkan", "platform-linux", "app", "xtask"]
+default-members = ["app"]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "warn"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = "line-tables-only"
+
+# view2dplus (SVG) and view4d (3D scenes) depend on termmd's crates by git:
+# here they are this workspace's own.
+[patch."https://github.com/sawdustandswarf/termmd"]
+termmd-font = { path = "font" }
+termmd-deflate = { path = "deflate" }
+termmd-surface = { path = "surface" }
+termmd-vulkan = { path = "vulkan" }
+termmd-scene = { path = "scene" }
